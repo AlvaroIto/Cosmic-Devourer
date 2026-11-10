@@ -1,7 +1,7 @@
 
 extends Node2D
 
-@export var nebula_count: int = 3
+@export var nebula_count: int = 5
 @export var area_size: Vector2 = Vector2(1920, 1080)
 
 func _ready():
@@ -28,8 +28,8 @@ func _draw():
 
 		for j in range(25):
 			var offset = Vector2(
-				rng.randf_range(-base_radius * 0.5, base_radius * 0.5),
-				rng.randf_range(-base_radius * 0.5, base_radius * 0.5)
+				rng.randf_range(-base_radius * 0.8, base_radius * 0.8),
+				rng.randf_range(-base_radius * 0.45, base_radius * 0.45)
 			)
 
 			var radius = rng.randf_range(
