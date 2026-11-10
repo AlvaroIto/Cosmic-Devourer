@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://de4dxecmy4mh4"]
 
+[ext_resource type="Script" uid="uid://db72ynsb5hoqd" path="res://scripts/world/nebula_field.gd" id="1_8k4dc"]
 [ext_resource type="Script" uid="uid://nkd4hvkbqqh0" path="res://scripts/world/space_background.gd" id="1_helk3"]
 [ext_resource type="Script" uid="uid://ddwttruhsfwk4" path="res://scripts/world/distant_stars.gd" id="2_5th2y"]
 [ext_resource type="Script" uid="uid://dlhb2k3ynhwgv" path="res://scripts/world/foreground_stars.gd" id="3_1ccyw"]
 
 [node name="SpaceBackground" type="Node2D" unique_id=1923642132]
+
+[node name="NebulaLayer" type="Parallax2D" parent="." unique_id=463243350]
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(1920, 1080)
+
+[node name="NebulaField" type="Node2D" parent="NebulaLayer" unique_id=433877614]
+script = ExtResource("1_8k4dc")
 
 [node name="StarsLayer" type="Parallax2D" parent="." unique_id=1329090409]
 scroll_scale = Vector2(0.3, 0.3)
