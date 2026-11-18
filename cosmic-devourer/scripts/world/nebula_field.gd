@@ -23,8 +23,9 @@ func _draw():
 			rng.randf_range(150.0, area_size.y - 150.0)
 		)
 
-		var base_radius = rng.randf_range(150.0, 250.0)
+		var base_radius = rng.randf_range(100.0, 320.0)
 		var color = colors[i % colors.size()]
+		var intensity = rng.randf_range(0.7, 1.3)
 
 		for j in range(25):
 			var offset = Vector2(
@@ -37,7 +38,7 @@ func _draw():
 				base_radius
 			)
 
-			var alpha = rng.randf_range(0.008, 0.025)
+			var alpha = rng.randf_range(0.008, 0.025) * intensity
 			var nebula_color = Color(
 				color.r,
 				color.g,
