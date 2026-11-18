@@ -47,3 +47,20 @@ func _draw():
 			)
 
 			draw_circle(center + offset, radius, nebula_color)
+
+		# Pequenas regiões de brilho
+		for j in range(8):
+			var offset = Vector2(
+				rng.randf_range(-base_radius * 0.5, base_radius * 0.5),
+				rng.randf_range(-base_radius * 0.3, base_radius * 0.3)
+			)
+
+			var glow_radius = rng.randf_range(8.0, 25.0)
+			var glow_color = Color(
+				min(color.r * 1.5, 1.0),
+				min(color.g * 1.5, 1.0),
+				min(color.b * 1.5, 1.0),
+				rng.randf_range(0.025, 0.06)
+			)
+
+			draw_circle(center + offset, glow_radius, glow_color)
