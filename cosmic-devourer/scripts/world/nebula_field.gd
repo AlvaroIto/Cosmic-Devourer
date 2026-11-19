@@ -27,6 +27,7 @@ func _draw():
 		var color = colors[i % colors.size()]
 		var intensity = rng.randf_range(0.7, 1.3)
 
+		# Massa difusa da nebulosa
 		for j in range(25):
 			var offset = Vector2(
 				rng.randf_range(-base_radius * 0.8, base_radius * 0.8),
@@ -48,7 +49,7 @@ func _draw():
 
 			draw_circle(center + offset, radius, nebula_color)
 
-		# Pequenas regiões de brilho
+		# Regiões de brilho
 		for j in range(8):
 			var offset = Vector2(
 				rng.randf_range(-base_radius * 0.5, base_radius * 0.5),
@@ -64,3 +65,26 @@ func _draw():
 			)
 
 			draw_circle(center + offset, glow_radius, glow_color)
+
+		# Partículas de poeira
+		for j in range(60):
+			var dust_offset = Vector2(
+				rng.randf_range(-base_radius * 0.75, base_radius * 0.75),
+				rng.randf_range(-base_radius * 0.35, base_radius * 0.35)
+			)
+
+			var dust_radius = rng.randf_range(1.0, 3.5)
+			var dust_alpha = rng.randf_range(0.04, 0.12)
+
+			var dust_color = Color(
+				min(color.r + 0.25, 1.0),
+				min(color.g + 0.25, 1.0),
+				min(color.b + 0.25, 1.0),
+				dust_alpha
+			)
+
+			draw_circle(
+				center + dust_offset,
+				dust_radius,
+				dust_color
+			)
