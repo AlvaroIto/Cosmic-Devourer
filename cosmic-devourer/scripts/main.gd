@@ -1,11 +1,14 @@
 extends Node2D
 
 @export var asteroid_scene: PackedScene
-@export var asteroid_count: int = 15
+@export var asteroid_count: int = 60
 @export var enemy_scene: PackedScene
 @export var enemy_count: int = 5
 
 func _ready():
+	var player = get_tree().get_first_node_in_group("player")
+	player.position = Vector2(3000, 3000)
+
 	for i in range(asteroid_count):
 		spawn_asteroid()
 
@@ -20,8 +23,8 @@ func spawn_asteroid():
 
 	while true:
 		new_position = Vector2(
-			randf_range(100.0, 1820.0),
-			randf_range(100.0, 980.0)
+			randf_range(2700.0, 5900.0),
+			randf_range(2700.0, 5900.0)
 		)
 
 		if new_position.distance_to(player.position) > 150.0:
@@ -63,8 +66,8 @@ func spawn_enemy():
 
 	while true:
 		new_position = Vector2(
-			randf_range(100.0, 1100.0),
-			randf_range(100.0, 600.0)
+			randf_range(100.0, 5900.0),
+			randf_range(100.0, 5900.0)
 		)
 
 		if new_position.distance_to(player.position) > 200.0:

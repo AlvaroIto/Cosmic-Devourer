@@ -36,7 +36,7 @@ func _physics_process(delta):
 	
 	global_position += velocity * delta
 	
-	if global_position.x < -100 or global_position.x > 2020 or global_position.y < -100 or global_position.y > 1180:
+	if global_position.x < 0 or global_position.x > 6000 or global_position.y < 0 or global_position.y > 6000:
 		queue_free()
 
 func setup_by_size():
