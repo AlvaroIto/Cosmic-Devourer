@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 @export var speed: float = 300.0
+@export var acceleration: float = 500.0
+@export var deceleration: float = 350.0
 @export var mass: float = 10.0
 @export var gravity_range_base: float = 0
 @export var gravity_range_per_mass: float = 0
@@ -9,18 +11,30 @@ extends CharacterBody2D
 @export var camera_zoom_mass_factor: float = 0.003
 @export var camera_zoom_smoothing: float = 2.0
 
-func _physics_process(_delta):
+func _physics_process(delta):
 	var direction = Input.get_vector(
 		"ui_left",
 		"ui_right",
 		"ui_up",
-        "ui_down"
+		"ui_down"
 	)
 
-	
-	velocity = direction * speed
+	var target_velocity = direction * speed
+
+	if direction != Vector2.ZERO:
+		velocity = velocity.move_toward(
+			target_velocity,
+			acceleration * delta
+		)
+	else:
+		velocity = velocity.move_toward(
+			Vector2.ZERO,
+			deceleration * delta
+		)
+
 	move_and_slide()
-	update_camera_zoom(_delta)
+	update_camera_zoom(delta)
+
 
 func collect_mass(amount: float):
 	mass += amount
