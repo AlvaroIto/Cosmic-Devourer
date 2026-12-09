@@ -1,3 +1,4 @@
+
 extends Area2D
 
 @export var mass: float = 1.0
@@ -10,6 +11,7 @@ var velocity: Vector2 = Vector2.ZERO
 var fragment_velocity: Vector2 = Vector2.ZERO
 var can_respawn: bool = true
 
+
 func _ready():
 	setup_by_size()
 	update_from_mass()
@@ -18,12 +20,13 @@ func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	velocity = Vector2.from_angle(randf_range(0.0, TAU)) * randf_range(20.0, 50.0)
 
+
 func _physics_process(delta):
 	if player == null:
 		return
 
 	var distance = global_position.distance_to(player.global_position)
-	
+
 	var gravity_range = player.gravity_range_base + (player.mass - 10.0) * player.gravity_range_per_mass
 
 	if distance < gravity_range:
@@ -31,31 +34,39 @@ func _physics_process(delta):
 		var force = gravity_force * (player.mass / 10.0)
 
 		global_position += direction * force * delta
-	
+
 	global_position += fragment_velocity * delta
-	
 	global_position += velocity * delta
-	
+
 	if global_position.x < 0 or global_position.x > 6000 or global_position.y < 0 or global_position.y > 6000:
 		queue_free()
+
 
 func setup_by_size():
 	match asteroid_size:
 		1:
 			mass = 1.0
 			radius = 8.0
-
 		2:
 			mass = 5.0
 			radius = 15.0
-
 		3:
 			mass = 15.0
 			radius = 25.0
-
 		4:
 			mass = 40.0
 			radius = 40.0
+
+
+func get_xp_value() -> float:
+	match asteroid_size:
+		1:
+			return 10.0
+		2:
+			return 25.0
+		_:
+			return 50.0
+
 
 func update_from_mass():
 	if mass < 10:
@@ -72,14 +83,16 @@ func update_from_mass():
 	$CollisionShape2D.shape.radius = radius
 	queue_redraw()
 
+
 func _draw():
 	draw_circle(Vector2.ZERO, radius, Color(0.45, 0.45, 0.45))
 	draw_circle(Vector2(-2, -2), radius * 0.25, Color(0.30, 0.30, 0.30))
 
+
 func _on_body_entered(body):
 	if body.is_in_group("player"):
 		if body.player_size >= asteroid_size:
-			body.collect_mass(mass)
+			body.collect_xp(get_xp_value())
 
 			if asteroid_size > 1:
 				break_apart()
@@ -89,13 +102,14 @@ func _on_body_entered(body):
 			queue_free()
 
 	elif body.is_in_group("enemies"):
-		if body.mass >= mass:
-			body.collect_mass(mass)
+		if body.enemy_size >= asteroid_size:
+			body.collect_xp(get_xp_value())
 
 			if asteroid_size > 1:
 				break_apart()
 
 			queue_free()
+
 
 func break_apart():
 	print("Asteroide quebrando! Tamanho: ", asteroid_size)
