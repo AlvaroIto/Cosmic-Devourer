@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var tile_size: Vector2 = Vector2(1920, 1080)
-@export var star_count: int = 80
+@export var star_count: int = 180
 
 func _ready():
 	queue_redraw()

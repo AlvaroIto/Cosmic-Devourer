@@ -17,7 +17,7 @@ var target: Node2D = null
 var impact_velocity: Vector2 = Vector2.ZERO
 var impact_cooldown: float = 0.0
 var collision_cooldown: float = 0.0
-
+var evolution_time: float = 0.0
 
 func _ready():
 	update_from_xp()
@@ -25,8 +25,8 @@ func _ready():
 	queue_redraw()
 	direction = Vector2.from_angle(randf_range(0.0, TAU))
 
-
 func update_from_xp():
+	var previous_size = enemy_size
 	var new_size = 1
 
 	for i in range(XP_THRESHOLDS.size()):
@@ -37,28 +37,45 @@ func update_from_xp():
 	radius = 30.0 + (enemy_size - 1) * 10.0
 
 	$CollisionShape2D.shape.radius = radius
-	queue_redraw()
 
+	if enemy_size > previous_size:
+		evolution_time = 1.0
+
+	queue_redraw()
 
 func collect_xp(amount: float):
 	xp += amount
 	update_from_xp()
-
 
 func reset_progression():
 	xp = 0.0
 	update_from_xp()
 	target = null
 
-
 func collect_mass(amount: float):
 	mass += amount
 
+func _process(delta):
+	if evolution_time > 0:
+		evolution_time = maxf(evolution_time - delta, 0.0)
+		queue_redraw()
 
 func _draw():
+	if evolution_time > 0:
+		var progress = 1.0 - evolution_time
+		var ring_radius = radius + 15.0 + progress * 35.0
+
+		draw_arc(
+			Vector2.ZERO,
+			ring_radius,
+			0.0,
+			TAU,
+			64,
+			Color(1.0, 0.55, 0.4, evolution_time),
+			4.0
+		)
 	draw_circle(Vector2.ZERO, radius, Color(0.55, 0.35, 0.35))
 	draw_circle(Vector2(-5, -5), radius * 0.25, Color(0.35, 0.20, 0.20))
-
 
 func _physics_process(delta):
 	if collision_cooldown > 0:
@@ -138,7 +155,7 @@ func find_target():
 	var closest_distance = INF
 
 	for asteroid in get_tree().get_nodes_in_group("asteroids"):
-		if asteroid.asteroid_size < enemy_size:
+		if asteroid.asteroid_size <= enemy_size:
 			var distance = global_position.distance_to(asteroid.global_position)
 
 			if distance < closest_distance:

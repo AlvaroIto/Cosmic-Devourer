@@ -19,6 +19,8 @@ var collision_cooldown: float = 0.0
 var xp_label: Label
 var xp_bar: ProgressBar
 var xp_feedback_label: Label
+var evolution_time: float = 0.0
+var evolution_label: Label
 
 func _ready():
 	create_xp_hud()
@@ -59,6 +61,7 @@ func collect_xp(amount: float):
 	xp_feedback_label.text = "+%d XP" % int(amount)
 
 func update_from_xp():
+	var previous_size = player_size
 	var new_size = 1
 
 	for i in range(XP_THRESHOLDS.size()):
@@ -69,6 +72,11 @@ func update_from_xp():
 
 	var player_radius = 30.0 + (player_size - 1) * 10.0
 	$CollisionShape2D.shape.radius = player_radius
+
+	if player_size > previous_size:
+		evolution_time = 1.0
+		evolution_label.text = "TAMANHO %d!" % player_size
+		evolution_label.modulate.a = 1.0
 
 	queue_redraw()
 	update_xp_hud()
@@ -93,6 +101,12 @@ func create_xp_hud():
 	xp_feedback_label.position = Vector2(20, 85)
 	xp_feedback_label.add_theme_font_size_override("font_size", 16)
 	canvas.add_child(xp_feedback_label)
+	
+	evolution_label = Label.new()
+	evolution_label.position = Vector2(20, 115)
+	evolution_label.add_theme_font_size_override("font_size", 22)
+	evolution_label.add_theme_color_override("font_color", Color(0.5, 0.85, 1.0))
+	canvas.add_child(evolution_label)
 
 func update_xp_hud():
 	if xp_label == null:
@@ -119,6 +133,13 @@ func reset_progression():
 	xp = 0.0
 	update_from_xp()
 
+func _process(delta):
+	if evolution_time > 0:
+		evolution_time = maxf(evolution_time - delta, 0.0)
+		queue_redraw()
+
+		if evolution_label != null:
+			evolution_label.modulate.a = evolution_time
 
 func handle_body_collisions():
 	if collision_cooldown > 0:
@@ -165,6 +186,22 @@ func _draw():
 	var gravity_range = gravity_range_base + (mass - 10.0) * gravity_range_per_mass
 	var player_radius = 30.0 + (player_size - 1) * 10.0
 
+	# Efeito visual de evolução
+	if evolution_time > 0:
+		var progress = 1.0 - evolution_time
+		var ring_radius = player_radius + 15.0 + progress * 35.0
+
+		draw_arc(
+			Vector2.ZERO,
+			ring_radius,
+			0.0,
+			TAU,
+			64,
+			Color(0.4, 0.8, 1.0, evolution_time),
+			4.0
+		)
+
+	# Alcance da gravidade
 	draw_arc(
 		Vector2.ZERO,
 		gravity_range,
@@ -175,11 +212,11 @@ func _draw():
 		2.0
 	)
 
+	# Corpo do jogador
 	draw_circle(Vector2.ZERO, player_radius, Color(0.35, 0.35, 0.35))
 	draw_circle(Vector2(-10, -8), 5.0, Color(0.22, 0.22, 0.22))
 	draw_circle(Vector2(9, 5), 7.0, Color(0.22, 0.22, 0.22))
 	draw_circle(Vector2(3, -13), 3.0, Color(0.18, 0.18, 0.18))
-
 
 func update_camera_zoom(delta: float):
 	var camera = get_node_or_null("Camera2D")
