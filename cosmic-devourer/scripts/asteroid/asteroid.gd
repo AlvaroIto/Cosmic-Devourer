@@ -1,10 +1,17 @@
 
 extends Area2D
 
+const ASTEROID_TEXTURES: Array[Texture2D] = [
+	preload("res://assets/sprites/asteroids/fragment_1.png"),
+	preload("res://assets/sprites/asteroids/fragment_2.png")
+]
+
 @export var mass: float = 1.0
 @export var radius: float = 8.0
 @export var asteroid_size: int = 1
 @export var gravity_force: float = 100.0
+
+@onready var sprite: Sprite2D = $Sprite2D
 
 var player: Node2D
 var velocity: Vector2 = Vector2.ZERO
@@ -15,8 +22,12 @@ var can_respawn: bool = true
 func _ready():
 	setup_by_size()
 	update_from_mass()
+
+	sprite.texture = ASTEROID_TEXTURES.pick_random()
+	update_sprite_scale()
+
 	add_to_group("asteroids")
-	queue_redraw()
+
 	player = get_tree().get_first_node_in_group("player")
 	velocity = Vector2.from_angle(randf_range(0.0, TAU)) * randf_range(20.0, 50.0)
 
@@ -81,12 +92,18 @@ func update_from_mass():
 		radius = 45.0
 
 	$CollisionShape2D.shape.radius = radius
-	queue_redraw()
+	update_sprite_scale()
 
 
-func _draw():
-	draw_circle(Vector2.ZERO, radius, Color(0.45, 0.45, 0.45))
-	draw_circle(Vector2(-2, -2), radius * 0.25, Color(0.30, 0.30, 0.30))
+func update_sprite_scale():
+	if sprite.texture == null:
+		return
+
+	var texture_size = sprite.texture.get_size()
+	var diameter = radius * 2.0
+	var scale_factor = diameter / max(texture_size.x, texture_size.y)
+
+	sprite.scale = Vector2.ONE * scale_factor
 
 
 func _on_body_entered(body):

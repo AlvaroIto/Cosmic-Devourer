@@ -8,6 +8,8 @@ radius = 8.0
 [node name="Asteroid" type="Area2D" unique_id=1595861972]
 script = ExtResource("1_phgi8")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=102096718]
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=514203265]
 shape = SubResource("CircleShape2D_sugp2")
 
