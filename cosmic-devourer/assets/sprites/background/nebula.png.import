@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8ldbowtt2ji8"
-path="res://.godot/imported/fragment_1.png-a9d6933e2ecb30e5f6d285dbc7a38502.ctex"
+uid="uid://cldkjg6xskn1w"
+path="res://.godot/imported/nebula.png-e52799590cc14817987daef9951c8166.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/asteroids/fragment_1.png"
-dest_files=["res://.godot/imported/fragment_1.png-a9d6933e2ecb30e5f6d285dbc7a38502.ctex"]
+source_file="res://assets/sprites/background/nebula.png"
+dest_files=["res://.godot/imported/nebula.png-e52799590cc14817987daef9951c8166.ctex"]
 
 [params]
 

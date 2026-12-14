@@ -2,8 +2,11 @@
 extends Area2D
 
 const ASTEROID_TEXTURES: Array[Texture2D] = [
-	preload("res://assets/sprites/asteroids/fragment_1.png"),
-	preload("res://assets/sprites/asteroids/fragment_2.png")
+	preload("res://assets/sprites/asteroids/Fragmento-1.png"),
+	preload("res://assets/sprites/asteroids/Fragmento-2.png"),
+	preload("res://assets/sprites/asteroids/Fragmento-3.png"),
+	preload("res://assets/sprites/asteroids/Fragmento-4.png"),
+	preload("res://assets/sprites/asteroids/Fragmento-5.png"),
 ]
 
 @export var mass: float = 1.0
