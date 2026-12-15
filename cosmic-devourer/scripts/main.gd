@@ -1,9 +1,7 @@
-
 extends Node2D
 
 @export var asteroid_scene: PackedScene
 @export var asteroid_count: int = 60
-
 @export var enemy_scene: PackedScene
 @export var enemy_count: int = 10
 @export var enemy_respawn_delay: float = 3.0
@@ -11,10 +9,20 @@ extends Node2D
 var enemy_respawn_timer: float = 0.0
 var enemy_respawn_pending: bool = false
 
+@onready var space_background: Node2D = $SpaceBackground
+
+var player: Node2D
+var camera: Camera2D
+
+const PARALLAX_NEBULA: float = 0.05
+const PARALLAX_DISTANT: float = 0.20
+const PARALLAX_FOREGROUND: float = 0.50
 
 func _ready():
-	var player = get_tree().get_first_node_in_group("player")
+	player = get_tree().get_first_node_in_group("player")
 	player.position = Vector2(3000, 3000)
+
+	camera = player.get_node("Camera2D")
 
 	for i in range(asteroid_count):
 		spawn_asteroid()
@@ -22,10 +30,19 @@ func _ready():
 	for i in range(enemy_count):
 		spawn_enemy()
 
-
 func _process(delta):
 	maintain_asteroids()
 	maintain_enemies(delta)
+	update_background_parallax()
+
+func update_background_parallax():
+	var camera_position = camera.global_position
+
+	space_background.get_node("NebulaLayer").global_position = camera_position * (1.0 - PARALLAX_NEBULA)
+
+	space_background.get_node("DistantStarsLayer").global_position = camera_position * (1.0 - PARALLAX_DISTANT)
+
+	space_background.get_node("ForegroundStarsLayer").global_position = camera_position * (1.0 - PARALLAX_FOREGROUND)
 
 
 func spawn_asteroid():

@@ -11,7 +11,10 @@ scroll_scale = Vector2(0.05, 0.05)
 repeat_size = Vector2(1920, 1080)
 
 [node name="NebulaSprite" type="Sprite2D" parent="NebulaLayer" unique_id=328001225]
+texture_repeat = 2
 texture = ExtResource("1_1ccyw")
+region_enabled = true
+region_rect = Rect2(0, 0, 6000, 6000)
 
 [node name="DistantStarsLayer" type="Parallax2D" parent="." unique_id=1424782202]
 scroll_scale = Vector2(0.1, 0.1)
